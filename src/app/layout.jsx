@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import ImageTrail from "@/components/ImageTrail";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,6 +25,19 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Header></Header>
+        <ImageTrail
+      threshold={74}
+      minDelay={45}
+      duration={1100}
+      maxItems={9}
+      rotationRange={34}
+      imageClassName="w-32 rounded-md md:w-40"
+      className="flex h-[500px] items-center justify-center bg-[#ececec]"
+    >
+      <h2 className="pointer-events-none text-5xl font-black">
+        Image trail effect
+      </h2>
+    </ImageTrail>
         {children}
       </body>
     </html>
